@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Z&Y Corporation — Agence d'architecture d'intérieur haut de gamme à Tunis. Conception 3D, suivi de chantier, conseil en décoration."/>
+<meta name="theme-color" content="#0A0A0A"/>
+<title>Z&Y Corporation — Architecture d'Intérieur</title>
+
+<!-- Fonts: display=swap for performance, preload critical subset -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS — single source of truth
+══════════════════════════════════════════ */
+:root {
+  /* Palette: Black · White · Gold */
+  --c-black:    #0A0A0A;
+  --c-white:    #FFFFFF;
+  --c-off:      #F4F4F4;
+  --c-mid:      #555555;
+  --c-gold:     #C8A96E;
+  --c-gold-dim: rgba(200,169,110,0.18);
+  --c-gold-pale:rgba(200,169,110,0.06);
+
+  /* Typography */
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-sans:  'Jost', system-ui, sans-serif;
+
+  /* Layout */
+  --max:    1200px;
+  --gap:    clamp(1.5rem, 5vw, 5rem);
+
+  /* Motion — unified easing */
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:  0.22s;
+  --dur-med:   0.45s;
+  --dur-slow:  0.75s;
+}
+
+/* ══════════════════════════════════════════
+   RESET
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; text-size-adjust: 100%; }
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; }
+a { color: inherit; }
+
+body {
+  background: var(--c-white);
+  color: var(--c-black);
+  font-family: var(--f-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--c-off); }
+::-webkit-scrollbar-thumb { background: var(--c-gold); }
+
+/* ══════════════════════════════════════════
+   NAVIGATION
+══════════════════════════════════════════ */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem var(--gap);
+  transition: background var(--dur-med) var(--ease-premium),
+              padding    var(--dur-med) var(--ease-premium),
+              box-shadow var(--dur-med) var(--ease-premium);
+  will-change: padding, background;
+}
+
+.nav.is-scrolled {
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 1px 0 var(--c-gold-dim);
+  padding: 0.9rem var(--gap);
+}
+
+.nav__logo {
+  font-family: var(--f-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--c-white);
+  text-decoration: none;
+  transition: color var(--dur-med) var(--ease-premium);
+}
+
+.nav.is-scrolled .nav__logo { color: var(--c-black); }
+
+.nav__list {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav__link {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-premium);
+  position: relative;
+}
+
+/* Underline indicator */
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 0; height: 1px;
+  background: var(--c-gold);
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+.nav__link:hover::after,
+.nav__link.is-active::after { width: 100%; }
+
+.nav.is-scrolled .nav__link { color: var(--c-mid); }
+.nav__link:hover,
+.nav.is-scrolled .nav__link:hover,
+.nav__link.is-active { color: var(--c-gold); }
+
+.nav__cta {
+  padding: 0.55rem 1.5rem;
+  border: 1px solid rgba(255,255,255,0.35);
+  color: var(--c-white) !important;
+  transition: background var(--dur-fast), border-color var(--dur-fast) !important;
+}
+
+.nav__cta::after { display: none !important; }
+
+.nav.is-scrolled .nav__cta {
+  border-color: var(--c-gold) !important;
+  color: var(--c-gold) !important;
+}
+
+.nav__cta:hover {
+  background: var(--c-gold) !important;
+  border-color: var(--c-gold) !important;
+  color: var(--c-black) !important;
+}
+
+/* ── Hamburger (mobile) ── */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.nav__burger span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--c-white);
+  transition: transform var(--dur-med) var(--ease-out),
+              opacity   var(--dur-fast),
+              background var(--dur-med);
+}
+
+.nav.is-scrolled .nav__burger span { background: var(--c-black); }
+
+.nav__burger.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav__burger.is-open span:nth-child(2) { opacity: 0; }
+.nav__burger.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile menu drawer */
+.nav__drawer {
+  position: fixed;
+  inset: 0;
+  background: var(--c-black);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-premium);
+}
+
+.nav__drawer.is-open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.nav__drawer a {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 300;
+  color: var(--c-white);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color var(--dur-fast);
+}
+
+.nav__drawer a:hover { color: var(--c-gold); }
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, #1a1410 0%, #0A0A0A 70%);
+  z-index: 0;
+}
+
+/* Gold light leak — GPU composited */
+.hero__bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 40% at 80% 20%, rgba(200,169,110,0.08) 0%, transparent 70%);
+  will-change: transform;
+}
+
+/* Giant watermark letter */
+.hero__bg::after {
+  content: 'ZY';
+  position: absolute;
+  right: -3rem;
+  bottom: -6rem;
+  font-family: var(--f-serif);
+  font-size: clamp(14rem, 28vw, 26rem);
+  font-weight: 300;
+  color: rgba(200,169,110,0.035);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gap);
+}
+
+.hero__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  animation: fadeUp 1s var(--ease-out) both;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  flex-shrink: 0;
+  width: 48px; height: 1px;
+  background: var(--c-gold);
+}
+
+.hero__title {
+  font-family: var(--f-serif);
+  font-size: clamp(3rem, 7vw, 6.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  color: var(--c-white);
+  max-width: 14ch;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 1s 0.15s var(--ease-out) both;
+}
+
+.hero__title em {
+  font-style: italic;
+  color: var(--c-gold);
+}
+
+.hero__sub {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.5);
+  max-width: 44ch;
+  margin-bottom: 4rem;
+  line-height: 1.85;
+  animation: fadeUp 1s 0.3s var(--ease-out) both;
+}
+
+.hero__btns {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  animation: fadeUp 1s 0.45s var(--ease-out) both;
+}
+
+/* ── Scroll indicator ── */
+.hero__scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  animation: fadeUp 1s 0.9s var(--ease-out) both;
+}
+
+.hero__scroll-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+.hero__scroll-line {
+  width: 1px; height: 48px;
+  background: linear-gradient(to bottom, var(--c-gold), transparent);
+  animation: scrollPulse 2.2s var(--ease-out) infinite;
+}
+
+/* ══════════════════════════════════════════
+   BUTTONS — reusable primitives
+══════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  padding: 1rem 2.4rem;
+  transition:
+    background   var(--dur-fast) var(--ease-premium),
+    color        var(--dur-fast) var(--ease-premium),
+    gap          var(--dur-med)  var(--ease-out),
+    border-color var(--dur-fast) var(--ease-premium),
+    box-shadow   var(--dur-fast) var(--ease-premium);
+}
+
+.btn:hover { gap: 1.2rem; }
+
+.btn--gold {
+  background: var(--c-gold);
+  color: var(--c-black);
+}
+
+.btn--gold:hover {
+  background: #d4b577;
+  box-shadow: 0 6px 24px rgba(200,169,110,0.3);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--c-white);
+}
+
+.btn--outline:hover {
+  border-color: var(--c-gold);
+  background: rgba(200,169,110,0.1);
+}
+
+.btn--outline-dark {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.2);
+  color: var(--c-black);
+}
+
+.btn--outline-dark:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+
+.btn--block { width: 100%; justify-content: center; }
+
+/* Text link arrow */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  text-decoration: none;
+  border-bottom: 1px solid var(--c-gold);
+  padding-bottom: 0.2rem;
+  transition: gap var(--dur-med) var(--ease-out);
+}
+
+.link-arrow:hover { gap: 1.1rem; }
+
+/* ══════════════════════════════════════════
+   STRIP — key numbers
+══════════════════════════════════════════ */
+.strip {
+  background: var(--c-black);
+  padding: 3rem var(--gap);
+}
+
+.strip__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--c-gold-dim);
+}
+
+.strip__item {
+  background: var(--c-black);
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  transition: background var(--dur-med) var(--ease-premium);
+}
+
+.strip__item:hover { background: #111111; }
+
+.strip__num {
+  font-family: var(--f-serif);
+  font-size: 3.4rem;
+  font-weight: 300;
+  color: var(--c-gold);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.strip__label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+
+/* ══════════════════════════════════════════
+   PASSION — about section
+══════════════════════════════════════════ */
+.passion {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+}
+
+.passion__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(4rem, 10vw, 10rem);
+  align-items: center;
+}
+
+.passion__visual {
+  position: relative;
+  height: 560px;
+}
+
+.passion__img {
+  position: absolute;
+  border-radius: 1px;
+  overflow: hidden;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.passion__img--main {
+  top: 0; left: 0;
+  width: 72%; height: 68%;
+  background: linear-gradient(160deg, #222 0%, #111 100%);
+  border: 1px solid rgba(200,169,110,0.12);
+}
+
+.passion__img--accent {
+  bottom: 0; right: 0;
+  width: 58%; height: 58%;
+  background: var(--c-black);
+  border: 1px solid rgba(200,169,110,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.passion__img--accent strong {
+  font-family: var(--f-serif);
+  font-size: 3.2rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.65);
+  line-height: 1;
+}
+
+.passion__img--accent span {
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Parallax-lite on hover */
+.passion__visual:hover .passion__img--main  { transform: translate(4px, -4px); }
+.passion__visual:hover .passion__img--accent { transform: translate(-4px, 4px); }
+
+.passion__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.passion__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 2rem;
+}
+
+.passion__title em { font-style: italic; color: var(--c-gold); }
+
+.passion__body {
+  color: var(--c-mid);
+  font-size: 1.02rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.85;
+}
+
+.passion__body strong { color: var(--c-black); font-weight: 500; }
+
+/* ══════════════════════════════════════════
+   SHARED: rule, section label, heading
+══════════════════════════════════════════ */
+.rule {
+  width: 52px; height: 1px;
+  background: var(--c-gold);
+  opacity: 0.4;
+  margin-bottom: 2.5rem;
+}
+
+.section-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  display: block;
+  margin-bottom: 0.8rem;
+}
+
+.section-heading {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  line-height: 1.12;
+  margin-bottom: 1.5rem;
+}
+
+/* ══════════════════════════════════════════
+   GALLERY
+══════════════════════════════════════════ */
+.gallery {
+  padding: clamp(5rem, 10vw, 8rem) var(--gap);
+  background: var(--c-off);
+}
+
+.gallery__header {
+  max-width: var(--max);
+  margin: 0 auto 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.gallery__grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: 260px 260px;
+  gap: 8px;
+}
+
+.gallery__item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.gallery__item:nth-child(1) { grid-column: span 5; }
+.gallery__item:nth-child(2) { grid-column: span 4; }
+.gallery__item:nth-child(3) { grid-column: span 3; }
+.gallery__item:nth-child(4) { grid-column: span 3; }
+.gallery__item:nth-child(5) { grid-column: span 5; }
+.gallery__item:nth-child(6) { grid-column: span 4; }
+
+.gallery__bg {
+  width: 100%; height: 100%;
+  transition: transform 0.7s var(--ease-out);
+}
+
+/* B&W gradient placeholders */
+.g1 { background: linear-gradient(135deg, #2e2e2e, #111); }
+.g2 { background: linear-gradient(135deg, #1a1a1a, #0A0A0A); }
+.g3 { background: linear-gradient(135deg, #333, #1a1a1a); }
+.g4 { background: linear-gradient(135deg, #222, #0a0a0a); }
+.g5 { background: linear-gradient(135deg, #3a3a3a, #222); }
+.g6 { background: linear-gradient(135deg, #111, #000); }
+
+.gallery__item:hover .gallery__bg { transform: scale(1.06); }
+
+.gallery__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-premium);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.8rem;
+}
+
+.gallery__item:hover .gallery__overlay { opacity: 1; }
+
+/* Gold accent bottom line */
+.gallery__item::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--c-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.gallery__item:hover::after { transform: scaleX(1); }
+
+.gallery__title {
+  font-family: var(--f-serif);
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--c-white);
+  margin-bottom: 0.3rem;
+}
+
+.gallery__tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+/* ══════════════════════════════════════════
+   VALEURS
+══════════════════════════════════════════ */
+.values {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+}
+
+.values__inner { max-width: var(--max); margin: 0 auto; }
+
+.values__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 5rem;
+}
+
+.values__intro {
+  color: var(--c-mid);
+  font-size: 1.02rem;
+  line-height: 1.85;
+}
+
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid rgba(200,169,110,0.18);
+}
+
+.value-card {
+  padding: 3rem 2rem;
+  border-right: 1px solid rgba(200,169,110,0.18);
+  transition: background var(--dur-med) var(--ease-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card:last-child { border-right: none; }
+
+.value-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--c-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.value-card:hover { background: var(--c-off); }
+.value-card:hover::before { transform: scaleX(1); }
+
+.value-card__num {
+  font-family: var(--f-serif);
+  font-size: 3rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.15);
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  display: block;
+  transition: color var(--dur-med);
+}
+
+.value-card:hover .value-card__num { color: rgba(200,169,110,0.35); }
+
+.value-card__name {
+  font-family: var(--f-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+}
+
+.value-card__desc {
+  font-size: 0.88rem;
+  color: var(--c-mid);
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════════════
+   PROCESSUS
+══════════════════════════════════════════ */
+.processus {
+  background: var(--c-black);
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+}
+
+.processus__inner { max-width: var(--max); margin: 0 auto; }
+
+.processus__inner .section-eyebrow { color: var(--c-gold); }
+
+.processus__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  color: var(--c-white);
+  margin-bottom: 5rem;
+  line-height: 1.12;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: rgba(200,169,110,0.12);
+}
+
+.step {
+  background: var(--c-black);
+  padding: 3rem 2rem;
+  transition: background var(--dur-med) var(--ease-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.step::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 1px; height: 0;
+  background: var(--c-gold);
+  transition: height var(--dur-slow) var(--ease-out);
+}
+
+.step:hover { background: rgba(200,169,110,0.04); }
+.step:hover::after { height: 100%; }
+
+.step__num {
+  font-family: var(--f-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.12);
+  line-height: 1;
+  display: block;
+  margin-bottom: 2rem;
+  transition: color var(--dur-med);
+}
+
+.step:hover .step__num { color: rgba(200,169,110,0.25); }
+
+.step__title {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--c-white);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.step__desc {
+  font-size: 0.84rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════════════
+   SERVICES
+══════════════════════════════════════════ */
+.services {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+  background: var(--c-off);
+}
+
+.services__inner { max-width: var(--max); margin: 0 auto; }
+
+.services__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(200,169,110,0.15);
+}
+
+.service-card {
+  background: var(--c-white);
+  padding: 3.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--dur-med) var(--ease-premium);
+}
+
+.service-card:hover { background: #f9f9f9; }
+
+/* Watermark number */
+.service-card::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -1.5rem; right: 1.5rem;
+  font-family: var(--f-serif);
+  font-size: 8rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.06);
+  line-height: 1;
+  pointer-events: none;
+  transition: color var(--dur-med);
+}
+
+.service-card:hover::before { color: rgba(200,169,110,0.12); }
+
+/* Gold top border on hover */
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--c-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.service-card:hover::after { transform: scaleX(1); }
+
+.service-card__icon {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  display: block;
+  color: var(--c-gold);
+  opacity: 0.8;
+}
+
+.service-card__title {
+  font-family: var(--f-serif);
+  font-size: 1.45rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+.service-card__desc {
+  font-size: 0.9rem;
+  color: var(--c-mid);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+/* ══════════════════════════════════════════
+   TÉMOIGNAGES
+══════════════════════════════════════════ */
+.testimonials {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+  background: var(--c-black);
+}
+
+.testimonials__inner { max-width: var(--max); margin: 0 auto; }
+.testimonials__inner .section-eyebrow { color: var(--c-gold); }
+
+.testimonials__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  color: var(--c-white);
+  margin-bottom: 4rem;
+  line-height: 1.12;
+}
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(200,169,110,0.1);
+}
+
+.testi-card {
+  background: var(--c-black);
+  padding: 3rem 2.5rem;
+  transition: background var(--dur-med) var(--ease-premium);
+}
+
+.testi-card:hover { background: #0f0f0f; }
+
+.testi-card__quote {
+  font-family: var(--f-serif);
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.18);
+  line-height: 0.8;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.testi-card__text {
+  font-family: var(--f-serif);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.testi-card__author {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.testi-card__role {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.28);
+  margin-top: 0.25rem;
+}
+
+/* ══════════════════════════════════════════
+   FONDATEURS
+══════════════════════════════════════════ */
+.founders {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+  background: var(--c-black);
+  border-top: 1px solid rgba(200,169,110,0.1);
+}
+
+.founders__inner { max-width: var(--max); margin: 0 auto; }
+.founders__inner .section-eyebrow { color: var(--c-gold); }
+
+.founders__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 300;
+  color: var(--c-white);
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.founders__intro {
+  font-size: 1.02rem;
+  color: rgba(255,255,255,0.42);
+  max-width: 66ch;
+  line-height: 1.85;
+  margin-bottom: 5rem;
+}
+
+.founders__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: rgba(200,169,110,0.1);
+}
+
+.founder-card {
+  background: var(--c-black);
+  padding: 4rem 3.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--dur-med) var(--ease-premium);
+}
+
+.founder-card::before {
+  content: attr(data-initial);
+  position: absolute;
+  top: -3rem; right: 1.5rem;
+  font-family: var(--f-serif);
+  font-size: 14rem;
+  font-weight: 300;
+  color: rgba(200,169,110,0.03);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  transition: color var(--dur-slow);
+}
+
+.founder-card:hover { background: #0d0d0d; }
+.founder-card:hover::before { color: rgba(200,169,110,0.06); }
+
+.founder-card__bar {
+  width: 52px; height: 3px;
+  background: var(--c-gold);
+  margin-bottom: 2.5rem;
+}
+
+.founder-card__tag {
+  display: inline-block;
+  font-size: 0.63rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  border: 1px solid rgba(200,169,110,0.28);
+  padding: 0.28rem 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.founder-card__name {
+  font-family: var(--f-serif);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--c-white);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+}
+
+.founder-card__role {
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 0.4rem;
+}
+
+.founder-card__school {
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.3);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.founder-card__divider {
+  width: 36px; height: 1px;
+  background: rgba(200,169,110,0.25);
+  margin-bottom: 2rem;
+}
+
+.founder-card__bio {
+  font-size: 0.94rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.85;
+}
+
+.founder-card__bio strong {
+  color: rgba(255,255,255,0.78);
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════
+   DEVIS — form
+══════════════════════════════════════════ */
+.devis {
+  padding: clamp(5rem, 12vw, 10rem) var(--gap);
+  background: var(--c-white);
+}
+
+.devis__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.devis__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 0.8rem;
+  line-height: 1.12;
+}
+
+.devis__sub {
+  color: var(--c-mid);
+  margin-bottom: 3.5rem;
+  font-size: 1.02rem;
+}
+
+.form {
+  text-align: left;
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.8rem;
+}
+
+.form__group--full { grid-column: span 2; }
+
+.form__label {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-mid);
+  transition: color var(--dur-fast);
+}
+
+.form__group:focus-within .form__label { color: var(--c-gold); }
+
+.form__control {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding: 0.7rem 0;
+  font-family: var(--f-sans);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--c-black);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-premium);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+}
+
+.form__control:focus { border-bottom-color: var(--c-gold); }
+
+.form__control::placeholder { color: rgba(0,0,0,0.25); }
+
+textarea.form__control {
+  resize: none;
+  min-height: 110px;
+}
+
+.form__note {
+  font-size: 0.78rem;
+  color: rgba(0,0,0,0.35);
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+/* ══════════════════════════════════════════
+   CONTACT BAND
+══════════════════════════════════════════ */
+.contact-band {
+  background: var(--c-off);
+  padding: clamp(4rem, 8vw, 7rem) var(--gap);
+  text-align: center;
+}
+
+.contact-band__title {
+  font-family: var(--f-serif);
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.contact-band__sub {
+  color: var(--c-mid);
+  margin-bottom: 3rem;
+  font-size: 1.02rem;
+}
+
+.contact-band__btns {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+.footer {
+  background: var(--c-black);
+  color: rgba(255,255,255,0.4);
+  padding: 5rem var(--gap) 2.5rem;
+}
+
+.footer__inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid rgba(200,169,110,0.08);
+}
+
+.footer__brand { display: flex; flex-direction: column; gap: 1.2rem; }
+
+.footer__logo {
+  font-family: var(--f-serif);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--c-white);
+  letter-spacing: 0.06em;
+}
+
+.footer__brand p { font-size: 0.86rem; line-height: 1.85; max-width: 28ch; }
+
+.footer__social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.footer__social-link {
+  width: 34px; height: 34px;
+  border: 1px solid rgba(200,169,110,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.35);
+  text-decoration: none;
+  font-size: 0.72rem;
+  transition: border-color var(--dur-fast), color var(--dur-fast), background var(--dur-fast);
+}
+
+.footer__social-link:hover {
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+  background: rgba(200,169,110,0.06);
+}
+
+.footer__col h4 {
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 1.8rem;
+  opacity: 0.85;
+}
+
+.footer__col ul { list-style: none; }
+.footer__col li { margin-bottom: 0.75rem; font-size: 0.86rem; }
+
+.footer__col a {
+  color: rgba(255,255,255,0.4);
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.footer__col a:hover { color: var(--c-white); }
+
+.footer__bottom {
+  max-width: var(--max);
+  margin: 2.5rem auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer__tagline {
+  letter-spacing: 0.22em;
+  color: rgba(200,169,110,0.45);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+/* ══════════════════════════════════════════
+   ANIMATIONS
+══════════════════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.35; transform: scaleY(1); }
+  50%       { opacity: 1;    transform: scaleY(1.12); }
+}
+
+/* Reveal — driven by IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity   var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .gallery__grid {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery__item { grid-column: span 1 !important; height: 200px; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .footer__inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+  .passion__inner { grid-template-columns: 1fr; }
+  .passion__visual { height: 280px; }
+  .values__top { grid-template-columns: 1fr; }
+  .values__grid { grid-template-columns: 1fr 1fr; }
+  .value-card:nth-child(2) { border-right: none; }
+  .value-card { border-bottom: 1px solid rgba(200,169,110,0.18); }
+  .value-card:nth-child(4) { border-bottom: none; }
+  .services__grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .founders__grid { grid-template-columns: 1fr; }
+  .form__grid { grid-template-columns: 1fr; }
+  .form__group--full { grid-column: span 1; }
+  .strip__grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery__grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery__item { height: 180px; }
+  .services__header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  .nav__list { display: none; }
+  .nav__burger { display: flex; }
+  .values__grid { grid-template-columns: 1fr; }
+  .value-card { border-right: none; }
+  .steps { grid-template-columns: 1fr; }
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; text-align: center; }
+  .gallery__grid { grid-template-columns: 1fr; }
+  .gallery__item { height: 220px; grid-column: span 1 !important; }
+  .hero__btns { flex-direction: column; }
+  .contact-band__btns { flex-direction: column; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ MOBILE DRAWER ══ -->
+<nav class="nav__drawer" id="drawer" aria-label="Menu mobile">
+  <a href="#passion" class="drawer-link">À Propos</a>
+  <a href="#fondateurs" class="drawer-link">Fondateurs</a>
+  <a href="#realisations" class="drawer-link">Réalisations</a>
+  <a href="#services" class="drawer-link">Services</a>
+  <a href="#processus" class="drawer-link">Processus</a>
+  <a href="#devis" class="drawer-link">Devis</a>
+</nav>
+
+<!-- ══ NAV ══ -->
+<nav class="nav" id="nav" aria-label="Navigation principale">
+  <a href="#" class="nav__logo" aria-label="Z&Y Corporation — Accueil">Z&amp;Y Corp.</a>
+
+  <ul class="nav__list" role="list">
+    <li><a href="#passion"      class="nav__link">À Propos</a></li>
+    <li><a href="#fondateurs"   class="nav__link">Fondateurs</a></li>
+    <li><a href="#realisations" class="nav__link">Réalisations</a></li>
+    <li><a href="#services"     class="nav__link">Services</a></li>
+    <li><a href="#processus"    class="nav__link">Processus</a></li>
+    <li><a href="#devis"        class="nav__link nav__cta">Devis en ligne</a></li>
+  </ul>
+
+  <button class="nav__burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="home" aria-label="Présentation">
+  <div class="hero__bg" aria-hidden="true"></div>
+
+  <div class="hero__inner">
+    <p class="hero__eyebrow">Architecture d'Intérieur — Tunisie</p>
+
+    <h1 class="hero__title">
+      L'espace que vous méritez,<br>pensé jusqu'au
+      <em>dernier détail.</em>
+    </h1>
+
+    <p class="hero__sub">
+      Z&amp;Y Corporation transforme des volumes bruts en intérieurs d'exception — pour ceux qui refusent le compromis entre beauté et fonctionnalité.
+    </p>
+
+    <div class="hero__btns">
+      <a href="#realisations" class="btn btn--gold">Nos réalisations →</a>
+      <a href="#devis"        class="btn btn--outline">Devis en ligne</a>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-label">Découvrir</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ STRIP ══ -->
+<div class="strip" aria-label="Chiffres clés">
+  <div class="strip__grid">
+    <div class="strip__item reveal">
+      <span class="strip__num" data-target="40" data-suffix="+">40+</span>
+      <span class="strip__label">Projets livrés</span>
+    </div>
+    <div class="strip__item reveal">
+      <span class="strip__num" data-target="8"  data-suffix="">8</span>
+      <span class="strip__label">Ans d'expertise</span>
+    </div>
+    <div class="strip__item reveal">
+      <span class="strip__num" data-target="100" data-suffix="%">100%</span>
+      <span class="strip__label">Satisfaction client</span>
+    </div>
+    <div class="strip__item reveal">
+      <span class="strip__num" data-target="3" data-suffix="">3</span>
+      <span class="strip__label">Pôles de compétence</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASSION ══ -->
+<section class="passion" id="passion" aria-label="À propos de Z&Y Corporation">
+  <div class="passion__inner">
+    <div class="passion__visual reveal" aria-hidden="true">
+      <div class="passion__img passion__img--main"></div>
+      <div class="passion__img passion__img--accent">
+        <strong>Z&amp;Y</strong>
+        <span>Depuis 2026</span>
+      </div>
+    </div>
+
+    <div class="passion__content reveal">
+      <span class="passion__eyebrow">À Propos</span>
+      <h2 class="passion__title">
+        L'architecture d'intérieur...<br><em>une histoire de passion.</em>
+      </h2>
+      <div class="rule"></div>
+      <p class="passion__body">
+        <strong>Née d'une conviction profonde</strong>, Z&amp;Y Corporation est bien plus qu'une agence. C'est une équipe soudée d'architectes et de créateurs qui bâtissent des relations de confiance durables avec une clientèle exigeante.
+      </p>
+      <p class="passion__body">
+        Nous travaillons à l'intersection de la <strong>rigueur technique</strong> et de la <strong>sensibilité artistique</strong> — transformant chaque espace en une expérience unique, singulière et durable.
+      </p>
+      <a href="#services" class="link-arrow">En savoir plus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RÉALISATIONS ══ -->
+<section class="gallery" id="realisations" aria-label="Nos réalisations">
+  <div class="gallery__header reveal">
+    <div>
+      <span class="section-eyebrow">Nos Réalisations</span>
+      <h2 class="section-heading">Une touche de<br>Z&amp;Y Corporation.</h2>
+    </div>
+    <a href="#contact-band" class="link-arrow">Voir tous les projets →</a>
+  </div>
+
+  <div class="gallery__grid reveal">
+    <article class="gallery__item g1" tabindex="0" role="button" aria-label="Résidence Privée — La Marsa">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Résidence Privée</h3>
+        <p class="gallery__tag">Espace Domestique — La Marsa</p>
+      </div>
+    </article>
+    <article class="gallery__item g2" tabindex="0" role="button" aria-label="Cabinet Médical — Tunis">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Cabinet Médical</h3>
+        <p class="gallery__tag">Espace Professionnel — Tunis</p>
+      </div>
+    </article>
+    <article class="gallery__item g3" tabindex="0" role="button" aria-label="Penthouse — Les Berges du Lac">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Penthouse</h3>
+        <p class="gallery__tag">Espace Domestique — Les Berges du Lac</p>
+      </div>
+    </article>
+    <article class="gallery__item g4" tabindex="0" role="button" aria-label="Showroom Luxe — Carthage">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Showroom Luxe</h3>
+        <p class="gallery__tag">Espace Commercial — Carthage</p>
+      </div>
+    </article>
+    <article class="gallery__item g5" tabindex="0" role="button" aria-label="Villa Familiale — Gammarth">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Villa Familiale</h3>
+        <p class="gallery__tag">Espace Domestique — Gammarth</p>
+      </div>
+    </article>
+    <article class="gallery__item g6" tabindex="0" role="button" aria-label="Bureau Executive — Ennasr">
+      <div class="gallery__bg"></div>
+      <div class="gallery__overlay" aria-hidden="true">
+        <h3 class="gallery__title">Bureau Executive</h3>
+        <p class="gallery__tag">Espace Professionnel — Ennasr</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ══ VALEURS ══ -->
+<section class="values" id="values" aria-label="Nos valeurs">
+  <div class="values__inner">
+    <div class="values__top reveal">
+      <div>
+        <span class="section-eyebrow">Nos Valeurs</span>
+        <h2 class="section-heading">Ce qui nous<br>définit.</h2>
+        <div class="rule"></div>
+      </div>
+      <p class="values__intro">
+        Chaque décision que nous prenons est guidée par quatre piliers fondamentaux qui structurent notre manière de concevoir et d'exercer notre passion.
+      </p>
+    </div>
+
+    <div class="values__grid reveal">
+      <div class="value-card">
+        <span class="value-card__num">01</span>
+        <h3 class="value-card__name">Esthétique Intemporelle</h3>
+        <p class="value-card__desc">Le beau ne se démode pas. Nous concevons pour durer, en choisissant des formes et des matériaux qui traversent les tendances.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__num">02</span>
+        <h3 class="value-card__name">Rigueur Technique</h3>
+        <p class="value-card__desc">Chaque détail est pensé, mesuré, justifié. La précision est notre signature — de l'esquisse initiale à la finition finale.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__num">03</span>
+        <h3 class="value-card__name">Durabilité Consciente</h3>
+        <p class="value-card__desc">Des matériaux nobles, soigneusement sélectionnés pour leur impact sur le long terme — pour la planète comme pour votre intérieur.</p>
+      </div>
+      <div class="value-card">
+        <span class="value-card__num">04</span>
+        <h3 class="value-card__name">Approche Humaine</h3>
+        <p class="value-card__desc">Vous êtes au centre. Chaque projet est unique car chaque client l'est. Nous traduisons vos ambitions en espaces qui vous ressemblent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROCESSUS ══ -->
+<section class="processus" id="processus" aria-label="Notre processus de travail">
+  <div class="processus__inner">
+    <span class="section-eyebrow">Notre Processus</span>
+    <h2 class="processus__title">Un suivi et un<br>accompagnement<br>de bout en bout.</h2>
+
+    <div class="steps reveal">
+      <div class="step">
+        <span class="step__num">01</span>
+        <h3 class="step__title">Idée &amp; Conseil à domicile</h3>
+        <p class="step__desc">Un architecte se déplace pour comprendre vos aspirations.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">02</span>
+        <h3 class="step__title">Conception de Plans 2D</h3>
+        <p class="step__desc">Nous élaborons les plans techniques de votre futur espace.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">03</span>
+        <h3 class="step__title">Visualisation 3D</h3>
+        <p class="step__desc">Des rendus photoréalistes pour valider chaque choix.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">04</span>
+        <h3 class="step__title">Personal Shopper</h3>
+        <p class="step__desc">Sélection de matériaux, mobilier et décoration avec vous.</p>
+      </div>
+      <div class="step">
+        <span class="step__num">05</span>
+        <h3 class="step__title">Suivi de Chantier</h3>
+        <p class="step__desc">L'équipe Z&amp;Y assure l'exécution jusqu'à la remise des clés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section class="services" id="services" aria-label="Nos prestations">
+  <div class="services__inner">
+    <div class="services__header reveal">
+      <div>
+        <span class="section-eyebrow">Nos Prestations</span>
+        <h2 class="section-heading">Ce que nous<br>faisons.</h2>
+      </div>
+      <a href="#devis" class="btn btn--gold" style="align-self:flex-end">Confier mon projet →</a>
+    </div>
+
+    <div class="services__grid reveal">
+      <div class="service-card" data-n="01">
+        <span class="service-card__icon">◻</span>
+        <h3 class="service-card__title">Architecture d'Intérieur</h3>
+        <p class="service-card__desc">Conception complète de vos espaces résidentiels et professionnels, de l'esquisse à la livraison.</p>
+        <a href="#devis" class="link-arrow">En savoir plus →</a>
+      </div>
+      <div class="service-card" data-n="02">
+        <span class="service-card__icon">◈</span>
+        <h3 class="service-card__title">Conception 3D &amp; Visualisation</h3>
+        <p class="service-card__desc">Des rendus photoréalistes pour valider chaque choix avant même qu'un seul mur ne soit touché.</p>
+        <a href="#devis" class="link-arrow">En savoir plus →</a>
+      </div>
+      <div class="service-card" data-n="03">
+        <span class="service-card__icon">◉</span>
+        <h3 class="service-card__title">Décoration &amp; Home Staging</h3>
+        <p class="service-card__desc">Mobilier, luminaires, textiles — chaque pièce sélectionnée avec le soin d'un conservateur de musée.</p>
+        <a href="#devis" class="link-arrow">En savoir plus →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TÉMOIGNAGES ══ -->
+<section class="testimonials" id="testimonials" aria-label="Témoignages clients">
+  <div class="testimonials__inner">
+    <span class="section-eyebrow">Témoignages</span>
+    <h2 class="testimonials__title">Ils ont choisi<br>Z&amp;Y Corporation.</h2>
+
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <span class="testi-card__quote" aria-hidden="true">"</span>
+        <p class="testi-card__text">Z&amp;Y a su transformer notre appartement en un véritable cocon de luxe. Chaque détail reflète notre personnalité. Un résultat au-delà de nos attentes.</p>
+        <span class="testi-card__author">Sonia M.
+          <span class="testi-card__role">Résidence Privée — La Marsa</span>
+        </span>
+      </div>
+      <div class="testi-card">
+        <span class="testi-card__quote" aria-hidden="true">"</span>
+        <p class="testi-card__text">Écoute, professionnalisme, efficacité. Engager Z&amp;Y a été la meilleure décision lors du démarrage de nos travaux.</p>
+        <span class="testi-card__author">Karim B.
+          <span class="testi-card__role">Cabinet Médical — Tunis Centre</span>
+        </span>
+      </div>
+      <div class="testi-card">
+        <span class="testi-card__quote" aria-hidden="true">"</span>
+        <p class="testi-card__text">Ils ont su donner vie à notre vision tout en apportant une expertise que nous n'aurions jamais pu imaginer seuls. Une expérience remarquable.</p>
+        <span class="testi-card__author">Leila &amp; Youssef T.
+          <span class="testi-card__role">Villa Familiale — Gammarth</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FONDATEURS ══ -->
+<section class="founders" id="fondateurs" aria-label="Les fondateurs de Z&Y Corporation">
+  <div class="founders__inner">
+    <span class="section-eyebrow">Les Fondateurs</span>
+    <h2 class="founders__title">Deux visions,<br>une seule ambition.</h2>
+    <p class="founders__intro">
+      Z&amp;Y Corporation est née de la rencontre de deux esprits complémentaires : une architecte passionnée par la beauté des espaces et un gestionnaire animé par l'excellence opérationnelle. Ensemble, Zeineb et Youssef ont bâti une agence où la créativité rencontre la rigueur — où chaque projet devient une œuvre pensée, gérée et livrée avec la même exigence.
+    </p>
+
+    <div class="founders__grid">
+      <div class="founder-card reveal" data-initial="Z">
+        <div class="founder-card__bar"></div>
+        <span class="founder-card__tag">Co-Fondatrice</span>
+        <h3 class="founder-card__name">Zeineb Sreiri</h3>
+        <p class="founder-card__role">Architecte d'Intérieur</p>
+        <p class="founder-card__school">Diplômée de l'ISBAT — Tunis</p>
+        <div class="founder-card__divider"></div>
+        <p class="founder-card__bio">
+          Zeineb est l'âme créatrice de Z&amp;Y Corporation. Formée à l'<strong>Institut Supérieur des Beaux-Arts de Tunis (ISBAT)</strong>, elle a développé une sensibilité rare pour la composition spatiale, la lumière et les matières. Passionnée depuis toujours par l'architecture d'intérieur, elle croit fermement que <strong>chaque espace a une histoire à raconter</strong> — et que le rôle de l'architecte est d'en révéler le caractère profond.
+          <br/><br/>
+          Sa démarche allie esthétique intemporelle et fonctionnalité pensée pour l'humain. De la première esquisse au dernier détail de finition, Zeineb s'implique avec la même intensité dans chaque projet.
+        </p>
+      </div>
+
+      <div class="founder-card reveal" data-initial="Y">
+        <div class="founder-card__bar"></div>
+        <span class="founder-card__tag">Co-Fondateur</span>
+        <h3 class="founder-card__name">Youssef Grami</h3>
+        <p class="founder-card__role">Gestionnaire &amp; Directeur Général</p>
+        <p class="founder-card__school">Diplômé de l'ISCAE — Manouba</p>
+        <div class="founder-card__divider"></div>
+        <p class="founder-card__bio">
+          Youssef est la colonne vertébrale stratégique de Z&amp;Y Corporation. Formé à l'<strong>Institut Supérieur de Comptabilité et d'Administration des Entreprises de Manouba (ISCAE)</strong>, il apporte une vision business rigoureuse et un sens aigu de la gestion de projet.
+          <br/><br/>
+          Son rôle : transformer chaque ambition créative en réalité opérationnelle — coordonner les équipes, gérer les délais et garantir à chaque client une <strong>expérience fluide, transparente et sans compromis</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DEVIS ══ -->
+<section class="devis" id="devis" aria-label="Formulaire de devis en ligne">
+  <div class="devis__inner">
+    <span class="section-eyebrow" style="display:block;margin-bottom:.8rem">Votre projet</span>
+    <h2 class="devis__title">Votre devis en ligne<br>en quelques clics.</h2>
+    <p class="devis__sub">1<sup>er</sup> audit sur place gratuit avec l'un de nos architectes d'intérieur.</p>
+
+    <form class="form" id="devis-form" action="https://formspree.io/f/zycorporationdesigns@gmail.com" method="POST" novalidate>
+      <div class="form__grid">
+        <div class="form__group">
+          <label class="form__label" for="f-name">Prénom &amp; Nom</label>
+          <input class="form__control" type="text" id="f-name" name="name" placeholder="Votre nom complet" required/>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-email">Email</label>
+          <input class="form__control" type="email" id="f-email" name="email" placeholder="contact@email.com" required/>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-tel">Téléphone</label>
+          <input class="form__control" type="tel" id="f-tel" name="tel" placeholder="+216 XX XXX XXX"/>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-type">Type de projet</label>
+          <select class="form__control" id="f-type" name="type">
+            <option value="">Sélectionner...</option>
+            <option>Résidence privée</option>
+            <option>Espace professionnel</option>
+            <option>Commerce / Showroom</option>
+            <option>Rénovation complète</option>
+          </select>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-surface">Surface (m²)</label>
+          <input class="form__control" type="text" id="f-surface" name="surface" placeholder="ex : 120 m²"/>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="f-budget">Budget estimé</label>
+          <select class="form__control" id="f-budget" name="budget">
+            <option value="">Sélectionner...</option>
+            <option>Moins de 10 000 DT</option>
+            <option>10 000 – 30 000 DT</option>
+            <option>30 000 – 80 000 DT</option>
+            <option>Plus de 80 000 DT</option>
+          </select>
+        </div>
+        <div class="form__group form__group--full">
+          <label class="form__label" for="f-msg">Description du projet</label>
+          <textarea class="form__control" id="f-msg" name="message" placeholder="Décrivez votre projet, vos attentes, vos inspirations..."></textarea>
+        </div>
+      </div>
+
+      <p class="form__note">* Nous vous recontacterons sous 24h pour planifier votre audit gratuit.</p>
+
+      <button type="submit" class="btn btn--gold btn--block" id="submit-btn">
+        Envoyer ma demande →
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ══ CONTACT BAND ══ -->
+<section class="contact-band" id="contact-band" aria-label="Contact">
+  <h2 class="contact-band__title">Parlons de<br>votre projet.</h2>
+  <p class="contact-band__sub">Une idée, un espace, une ambition — nous sommes à votre écoute.</p>
+  <div class="contact-band__btns">
+    <a href="mailto:zycorporationdesigns@gmail.com" class="btn btn--gold">Prendre contact →</a>
+    <a href="tel:+21696866012" class="btn btn--outline-dark">📞 +216 96 866 012</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer" aria-label="Pied de page">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">Z&amp;Y Corporation</span>
+      <p>Agence d'architecture d'intérieur haut de gamme basée à Tunis. Nous transformons des espaces en expériences durables.</p>
+      <div class="footer__social">
+        <a href="#" class="footer__social-link" title="Instagram" aria-label="Instagram">In</a>
+        <a href="#" class="footer__social-link" title="Facebook"  aria-label="Facebook">Fb</a>
+        <a href="#" class="footer__social-link" title="LinkedIn"  aria-label="LinkedIn">Li</a>
+        <a href="#" class="footer__social-link" title="YouTube"   aria-label="YouTube">Yt</a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#passion">À Propos</a></li>
+        <li><a href="#fondateurs">Fondateurs</a></li>
+        <li><a href="#realisations">Réalisations</a></li>
+        <li><a href="#values">Nos Valeurs</a></li>
+        <li><a href="#processus">Processus</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Prestations</h4>
+      <ul>
+        <li><a href="#services">Architecture d'intérieur</a></li>
+        <li><a href="#services">Conception 3D</a></li>
+        <li><a href="#services">Décoration</a></li>
+        <li><a href="#services">Home Staging</a></li>
+        <li><a href="#services">Suivi de chantier</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:zycorporationdesigns@gmail.com">zycorporationdesigns@gmail.com</a></li>
+        <li>Tunis, Tunisie</li>
+        <li><a href="tel:+21696866012">+216 96 866 012</a></li>
+        <li style="margin-top:1.2rem">
+          <a href="#devis" style="color:var(--c-gold)">Devis en ligne →</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <span>© 2025 Z&amp;Y Corporation. Tous droits réservés.</span>
+    <span class="footer__tagline">Élégance · Innovation · Humanité</span>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — lean, vanilla, passive
+══════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ── 1. NAV: scroll state ── */
+  const nav    = document.getElementById('nav');
+  const burger = document.getElementById('burger');
+  const drawer = document.getElementById('drawer');
+
+  const onScroll = () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // run on load
+
+  /* ── 2. BURGER / DRAWER ── */
+  burger.addEventListener('click', () => {
+    const open = burger.classList.toggle('is-open');
+    drawer.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  // Close drawer on link click
+  drawer.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('is-open');
+      drawer.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', false);
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* ── 3. ACTIVE NAV LINK ── */
+  const sections  = document.querySelectorAll('section[id]');
+  const navLinks  = document.querySelectorAll('.nav__link');
+
+  const activateLink = () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 130) current = s.id;
+    });
+    navLinks.forEach(a => {
+      const active = a.getAttribute('href') === '#' + current;
+      a.classList.toggle('is-active', active);
+    });
+  };
+
+  window.addEventListener('scroll', activateLink, { passive: true });
+
+  /* ── 4. SCROLL REVEAL (IntersectionObserver) ── */
+  const revealEls = document.querySelectorAll('.reveal');
+
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        // Stagger siblings in same parent
+        const siblings = [...entry.target.parentElement.querySelectorAll('.reveal')];
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('is-visible'), idx * 90);
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  } else {
+    // Fallback: show all immediately
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ── 5. COUNTER ANIMATION ── */
+  const counters = document.querySelectorAll('.strip__num[data-target]');
+
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el     = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        let   cur    = 0;
+        const step   = Math.max(1, Math.ceil(target / 45));
+
+        const tick = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.textContent = cur + suffix;
+          if (cur >= target) clearInterval(tick);
+        }, 30);
+
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(el => counterObserver.observe(el));
+  }
+
+  /* ── 6. FORM SUBMIT ── */
+  const form      = document.getElementById('devis-form');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    // Basic validation
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    required.forEach(field => {
+      if (!field.value.trim()) {
+        field.style.borderBottomColor = '#e53e3e';
+        valid = false;
+      } else {
+        field.style.borderBottomColor = '';
+      }
+    });
+    if (!valid) return;
+
+    const original = submitBtn.textContent;
+    submitBtn.textContent = 'Envoi en cours...';
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        submitBtn.textContent = 'Message envoyé ✓';
+        submitBtn.style.background = '#5a8a5a';
+        setTimeout(() => {
+          submitBtn.textContent = original;
+          submitBtn.style.background = '';
+          submitBtn.disabled = false;
+          form.reset();
+        }, 3500);
+      } else {
+        throw new Error('Submission failed');
+      }
+    } catch (err) {
+      submitBtn.textContent = 'Erreur — réessayez';
+      submitBtn.style.background = '#e53e3e';
+      setTimeout(() => {
+        submitBtn.textContent = original;
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+      }, 3500);
+    }
+  });
+
+  /* ── 7. GALLERY: keyboard nav ── */
+  document.querySelectorAll('.gallery__item').forEach(item => {
+    item.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        item.querySelector('.gallery__overlay').style.opacity = '1';
+      }
+    });
+  });
+
+  /* ── 8. HERO PARALLAX (subtle, RAF-throttled) ── */
+  const heroBg = document.querySelector('.hero__bg');
+  if (heroBg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        if (y < window.innerHeight) {
+          heroBg.style.transform = `translateY(${y * 0.25}px)`;
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }, { passive: true });
+  }
+
+})();
+</script>
+</body>
+</html>
